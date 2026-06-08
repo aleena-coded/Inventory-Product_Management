@@ -1,0 +1,4 @@
+# id|name|phone|email
+2001|Ali Khan|0300-1234567|ali.khan@email.com
+2002|Sara Ahmed|0321-9876543|sara.ahmed@email.com
+2003|Usman Malik|0333-5551234|usman.malik@email.com

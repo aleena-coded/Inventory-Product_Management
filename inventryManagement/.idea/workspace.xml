@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="35d0eb28-5767-4013-ae8a-291568a35d50" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/exceptions/OutOfStockException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/exceptions/OutOfStockException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/filehandling/FileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/filehandling/FileManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/SalesPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/SalesPanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/manager/CustomerManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/manager/CustomerManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/manager/InventoryManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/manager/InventoryManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/manager/SalesManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/manager/SalesManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/model/Customer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/Customer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/model/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/Order.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/model/OrderItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/OrderItem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/model/Product.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/Product.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/module-info.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectId" id="3EqDfDHJwM2cmoN4qtul1zDGPj0" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "last_opened_file_path": "C:/Users/Hassan Laptop Point/Documents/GitHub/Inventory-Product_Management"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="35d0eb28-5767-4013-ae8a-291568a35d50" name="Changes" comment="" />
+      <created>1780897306280</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1780897306280</updated>
+    </task>
+    <servers />
+  </component>
+</project>
