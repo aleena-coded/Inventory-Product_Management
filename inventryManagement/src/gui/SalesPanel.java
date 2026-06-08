@@ -15,8 +15,6 @@ import model.Product;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 public class SalesPanel extends JPanel {
 
@@ -26,7 +24,7 @@ public class SalesPanel extends JPanel {
     private JTextField quantityField;
     private JTable cartTable;
     private DefaultTableModel cartModel;
-    private JLabel totalLabel;
+    private JLabel totalLabel; // Now actively used in the UI
     private JTextArea invoiceArea;
 
     public SalesPanel(Runnable onDataChanged) {
@@ -39,25 +37,25 @@ public class SalesPanel extends JPanel {
     }
 
     private void initComponents() {
+        // Clean up: Add components directly to 'this' (SalesPanel) instead of nesting in mainPanel
 
-        setLayout(new BorderLayout(15, 15));
-        setBackground(UIUtils.BACKGROUND);
-
-        JPanel mainPanel = new JPanel();
-        mainPanel.setOpaque(false);
-        mainPanel.setLayout(new BorderLayout(15, 15));
-
+        // --- 1. Header Section ---
         JPanel headerPanel = new JPanel();
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
         headerPanel.setOpaque(false);
 
         headerPanel.add(UIUtils.createTitleLabel("Sales & Cart"));
         headerPanel.add(Box.createVerticalStrut(5));
-        headerPanel.add(UIUtils.createSubtitleLabel(
-                "Add products to cart, manage quantities, and checkout"));
+        headerPanel.add(UIUtils.createSubtitleLabel("Add products to cart, manage quantities, and checkout"));
 
-        mainPanel.add(headerPanel, BorderLayout.NORTH);
+        // Add header to the absolute top of the SalesPanel
+        add(headerPanel, BorderLayout.NORTH);
 
+        // --- 2. Center Container (Controls + Content) ---
+        JPanel centerContainer = new JPanel(new BorderLayout(15, 15));
+        centerContainer.setOpaque(false);
+
+        // Add To Cart Control Bar
         JPanel addPanel = UIUtils.createCardPanel("Add To Cart");
         addPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 10));
 
@@ -71,20 +69,15 @@ public class SalesPanel extends JPanel {
 
         addPanel.add(new JLabel("Product:"));
         addPanel.add(productCombo);
-
         addPanel.add(new JLabel("Customer:"));
         addPanel.add(customerCombo);
-
         addPanel.add(new JLabel("Qty:"));
         addPanel.add(quantityField);
-
         addPanel.add(addToCartBtn);
-
-        JPanel centerContainer = new JPanel(new BorderLayout(15, 15));
-        centerContainer.setOpaque(false);
 
         centerContainer.add(addPanel, BorderLayout.NORTH);
 
+        // --- 3. Split Content Area (Cart & Invoice Side-by-Side) ---
         JPanel contentPanel = new JPanel(new GridLayout(1, 2, 15, 0));
         contentPanel.setOpaque(false);
 
@@ -93,13 +86,11 @@ public class SalesPanel extends JPanel {
 
         centerContainer.add(contentPanel, BorderLayout.CENTER);
 
-        mainPanel.add(centerContainer, BorderLayout.CENTER);
-
-        add(mainPanel, BorderLayout.CENTER);
+        // Add everything to the center of the SalesPanel
+        add(centerContainer, BorderLayout.CENTER);
     }
 
     private JPanel createCartSection() {
-
         JPanel panel = UIUtils.createCardPanel("Shopping Cart");
         panel.setLayout(new BorderLayout(10, 10));
 
@@ -113,29 +104,29 @@ public class SalesPanel extends JPanel {
 
         cartModel = UIUtils.createTableModel(columns);
         cartTable = new JTable(cartModel);
-
         UIUtils.styleTable(cartTable);
 
+        // CRITICAL: Ensure scroll pane handles resizing gracefully
         JScrollPane scrollPane = new JScrollPane(cartTable);
-
         panel.add(scrollPane, BorderLayout.CENTER);
 
-        JPanel buttonPanel =
-                new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
+        // --- Bottom Controls (Total + Buttons) ---
+        JPanel bottomPanel = new JPanel(new BorderLayout(5, 5));
+        bottomPanel.setOpaque(false);
 
+        totalLabel = new JLabel("Total: Rs. 0.00");
+        totalLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        totalLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+        totalLabel.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 10));
+        bottomPanel.add(totalLabel, BorderLayout.NORTH);
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 5));
         buttonPanel.setOpaque(false);
 
-        JButton updateBtn =
-                UIUtils.createPrimaryButton("Update Qty");
-
-        JButton removeBtn =
-                UIUtils.createDangerButton("Remove");
-
-        JButton clearBtn =
-                UIUtils.createSecondaryButton("Clear Cart");
-
-        JButton checkoutBtn =
-                UIUtils.createSuccessButton("Checkout");
+        JButton updateBtn = UIUtils.createPrimaryButton("Update Qty");
+        JButton removeBtn = UIUtils.createDangerButton("Remove");
+        JButton clearBtn = UIUtils.createSecondaryButton("Clear Cart");
+        JButton checkoutBtn = UIUtils.createSuccessButton("Checkout");
 
         updateBtn.addActionListener(e -> updateSelectedCartItem());
         removeBtn.addActionListener(e -> removeSelectedItem());
@@ -145,12 +136,14 @@ public class SalesPanel extends JPanel {
         buttonPanel.add(updateBtn);
         buttonPanel.add(removeBtn);
         buttonPanel.add(clearBtn);
-        buttonPanel.add(checkoutBtn);
+        buttonPanel.add(checkoutBtn); // Explicitly added to the visible panel flow
 
-        panel.add(buttonPanel, BorderLayout.SOUTH);
+        bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
+        panel.add(bottomPanel, BorderLayout.SOUTH);
 
         return panel;
     }
+
     private JPanel createInvoiceSection() {
         JPanel panel = UIUtils.createCardPanel("Invoice Preview");
         panel.setLayout(new BorderLayout());
@@ -190,6 +183,7 @@ public class SalesPanel extends JPanel {
 
     private void refreshCartTable() {
         cartModel.setRowCount(0);
+        double total = 0.0;
 
         for (OrderItem item : SalesManager.getInstance().getCartItems()) {
             cartModel.addRow(new Object[]{
@@ -199,6 +193,12 @@ public class SalesPanel extends JPanel {
                     item.getQuantity(),
                     String.format("%.2f", item.getSubtotal())
             });
+            total += item.getSubtotal();
+        }
+
+        // Dynamically updates the total label
+        if (totalLabel != null) {
+            totalLabel.setText("Total: Rs. " + String.format("%.2f", total));
         }
     }
 
@@ -277,6 +277,10 @@ public class SalesPanel extends JPanel {
             UIUtils.showError(this, "Please add a customer first.");
             return;
         }
+        if (SalesManager.getInstance().isCartEmpty()) {
+            UIUtils.showError(this, "Cannot checkout an empty cart.");
+            return;
+        }
         try {
             int customerId = parseComboId(customerCombo.getSelectedItem().toString());
             Customer customer = CustomerManager.getInstance().findCustomerById(customerId);
@@ -285,8 +289,12 @@ public class SalesPanel extends JPanel {
                 return;
             }
 
+            // Execute processing and fetch the resulting Order model object
             Order order = SalesManager.getInstance().checkout(customer);
+
+            // Populates the text panel instantly on success
             invoiceArea.setText(order.generateInvoice());
+
             refreshCartTable();
             refreshProductCombo();
             onDataChanged.run();
