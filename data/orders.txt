@@ -1,0 +1,2 @@
+# orderId|customerId|date|total|productId:qty;productId:qty
+3001|2001|2026-06-08 11:03:14|170000.00|1001:2

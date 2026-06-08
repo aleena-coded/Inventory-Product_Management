@@ -1,6 +1,7 @@
 # id|name|category|price|quantity
-1001|Laptop|Electronics|85000.00|10
+1001|Laptop|Electronics|85000.00|8
 1002|Wireless Mouse|Electronics|2500.00|50
 1003|Office Chair|Furniture|15000.00|8
 1004|Notebook Pack|Stationery|450.00|100
 1005|T-Shirt|Clothing|1200.00|3
+1006|Fan|Electronics|10000.00|4
