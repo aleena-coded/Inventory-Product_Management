@@ -24,7 +24,7 @@ public class MainFrame extends JFrame implements StockObserver {
         this.currentUser = currentUser;
         setTitle("Inventory & Sales Management System");
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        setSize(1100, 700);
+        setSize(1200, 800);
         setLocationRelativeTo(null);
         setMinimumSize(new Dimension(900, 600));
 
